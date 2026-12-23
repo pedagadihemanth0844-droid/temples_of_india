@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temple Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#1d1018;color:#f5e9d1;font:1rem/1.6 Georgia,serif}
+main{max-width:760px;margin:auto}
+h1,h2{color:#f4d99a;font-weight:400}
+input,textarea,button{font:inherit;padding:10px;border:1px solid #d8ad62;background:#32131c;color:#f5e9d1;border-radius:3px}
+input,textarea{width:100%;margin:4px 0 12px}
+button{cursor:pointer}
+li{display:flex;gap:8px;align-items:center;margin:8px 0}
+li span{flex:1}
+ul{padding:0}
+[hidden]{display:none}
+#msg{color:#ffcf70;min-height:1.6em}
+a{color:#d8ad62}
+</style>
+</head>
+<body>
+<main>
+<h1>Temple Admin Dashboard</h1>
+<a href="/">View website</a>
+<p id="msg" aria-live="polite"></p>
+<form id="login">
+<label>Password<input type="password" id="password" required></label>
+<button>Log in</button>
+</form>
+<section id="dash" hidden>
+<p>Total temples: <b id="total"></b></p>
+<button id="add">Add temple</button> <button id="logout">Log out</button>
+<form id="edit" hidden></form>
+<ul id="list"></ul>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fields = ['id','name','city','state','deity','history','rituals','festivals','timings'];
+const long = ['history','rituals','festivals','timings'];
+let token = sessionStorage.getItem('token');
+
+async function api(url, method = 'GET', body) {
+  const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: body && JSON.stringify(body) });
+  const d = await r.json();
+  if (!r.ok) { if (r.status === 401) show(false); throw new Error(d.error); }
+  return d;
+}
+function show(on) { $('login').hidden = on; $('dash').hidden = !on; }
+function button(text, fn) { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = fn; return b; }
+async function load() {
+  const temples = await api('/api/temples');
+  show(true);
+  $('total').textContent = temples.length;
+  $('list').replaceChildren(...temples.map(t => {
+    const li = document.createElement('li'), s = document.createElement('span');
+    s.textContent = `${t.name}, ${t.city}`;
+    li.append(s, button('Edit', () => edit(t)), button('Delete', async () => {
+      if (!confirm(`Delete ${t.name}?`)) return;
+      try { await api('/api/temples/' + t.id, 'DELETE'); $('edit').hidden = true; await load(); $('msg').textContent = 'Deleted'; }
+      catch (e) { $('msg').textContent = e.message; }
+    }));
+    return li;
+  }));
+}
+function edit(t) {
+  const f = $('edit');
+  f.innerHTML = `<h2>${t ? 'Edit' : 'New'} temple</h2>` + fields.map(k => `<label>${k}${long.includes(k) ? `<textarea name="${k}" rows="3"></textarea>` : `<input name="${k}" required>`}</label>`).join('') + '<label>Photo (JPG, PNG or WebP, up to 5 MB)<input type="file" name="file" accept="image/jpeg,image/png,image/webp"></label><button>Save changes</button>';
+  if (t) { fields.forEach(k => f.elements[k].value = t[k] || ''); f.elements.id.readOnly = true; }
+  f.dataset.new = t ? '' : '1';
+  f.hidden = false;
+  f.scrollIntoView();
+}
+$('edit').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, body = { isNew: !!f.dataset.new };
+  fields.forEach(k => body[k] = f.elements[k].value.trim());
+  try {
+    const file = f.elements.file.files[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) throw new Error('Photo is too large (5 MB maximum)');
+      body.image = await new Promise(done => { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(file); });
+    }
+    await api('/api/temples/' + encodeURIComponent(body.id), 'PUT', body);
+    f.hidden = true;
+    await load();
+    $('msg').textContent = 'Saved';
+  } catch (err) { $('msg').textContent = err.message; }
+  scrollTo(0, 0);
+};
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    token = (await api('/api/login', 'POST', { password: $('password').value })).token;
+    sessionStorage.setItem('token', token);
+    $('password').value = ''; $('msg').textContent = '';
+    await load();
+  } catch (err) { $('msg').textContent = err.message; }
+};
+$('add').onclick = () => edit();
+$('logout').onclick = () => { sessionStorage.removeItem('token'); token = null; show(false); };
+if (token) load().catch(e => $('msg').textContent = e.message);
+</script>
+</body>
+</html>

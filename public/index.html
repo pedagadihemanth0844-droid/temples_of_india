@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temples of India</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--night:#100b12;--maroon:#32131c;--wine:#501b27;--gold:#d8ad62;--gold-bright:#f4d99a;--sandal:#f5e9d1;--muted:#cbb99b;--kumkum:#a52b35;--line:#d8ad6255;--shadow:0 24px 70px #0009}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -10%,#71303a 0%,#29121b 42%,var(--night) 78%) fixed;color:var(--sandal);font:1.08rem/1.75 'EB Garamond',Georgia,serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M90 8Q112 42 172 90Q112 138 90 172Q68 138 8 90Q68 42 90 8Z' fill='none' stroke='%23d8ad62' stroke-width='1'/%3E%3Ccircle cx='90' cy='90' r='36' fill='none' stroke='%23d8ad62'/%3E%3C/svg%3E");background-size:180px}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--gold-bright);line-height:1.2}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--gold-bright);outline-offset:4px}
+.toran{height:18px;position:relative;z-index:2;background:radial-gradient(circle at 10px 0,#d88b32 8px,transparent 9px) 0 0/20px 18px,linear-gradient(90deg,transparent,#d8ad62,transparent);border-bottom:1px solid #d8ad6277}
+header{position:relative;text-align:center;padding:72px 20px 34px;z-index:1}
+header:before,header:after{content:"✦";display:block;color:var(--gold);font-size:1.2rem;letter-spacing:1rem;margin:0 auto 12px}
+header:after{content:"❖  ॐ  ❖";letter-spacing:.45rem;font-size:1rem;margin:20px auto 0}
+header h1{font-size:clamp(2.45rem,7vw,5rem);letter-spacing:.055em;text-shadow:0 5px 35px #e4ae5b33}
+header p{color:var(--muted);font-size:clamp(1.05rem,2.2vw,1.3rem);font-style:italic;margin-top:13px}
+.header-rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:17px auto 0;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase}.header-rule:before,.header-rule:after{content:"";height:1px;width:min(90px,18vw);background:linear-gradient(90deg,transparent,var(--gold))}.header-rule:after{transform:rotate(180deg)}
+main{max-width:1180px;margin:auto;padding:0 24px 76px;position:relative;z-index:1}
+.intro{max-width:760px;margin:0 auto 28px;text-align:center;color:var(--muted)}.intro strong{display:block;font:1.1rem Marcellus,serif;color:var(--gold);letter-spacing:.08em;margin-bottom:5px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px 0 18px;padding:18px;background:linear-gradient(135deg,#35151fdd,#1a1018dd);border:1px solid var(--line);box-shadow:0 12px 38px #0005;backdrop-filter:blur(12px)}
+input,select{min-width:190px;background:#1d1018;color:var(--sandal);border:1px solid #b98d4e99;padding:11px 15px;font:1rem 'EB Garamond',serif;border-radius:2px;transition:border-color .25s,box-shadow .25s}input{min-width:min(290px,100%)}input::placeholder{color:#bba88d}input:focus,select:focus{outline:none;border-color:var(--gold-bright);box-shadow:0 0 0 3px #d8ad6222}
+.results-line{text-align:center;color:var(--muted);font-size:.95rem;letter-spacing:.08em;margin:0 0 25px}.results-line span{color:var(--gold-bright)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:28px}
+.card{position:relative;border:1px solid #d8ad6277;padding:10px 10px 18px;border-radius:150px 150px 5px 5px;background:linear-gradient(160deg,#57202b,#24111a 75%);text-align:center;overflow:hidden;box-shadow:0 12px 35px #0005;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s}
+.card:before{content:"";position:absolute;inset:5px;border:1px solid #d8ad6233;border-radius:145px 145px 2px 2px;pointer-events:none;z-index:1}.card:hover{transform:translateY(-9px) scale(1.012);box-shadow:0 22px 48px #0009,0 0 30px #d8ad6222;border-color:var(--gold)}
+.card h3{font-size:1.2rem;margin:16px 8px 4px}.card p{font-size:.98rem;color:var(--muted)}.card .temple-tag{color:var(--gold);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
+.photo{position:relative;overflow:hidden;background:radial-gradient(circle,#75402d,#271018 70%);display:grid;place-items:center;color:var(--gold);font-size:3.5rem;isolation:isolate}.photo:before{content:"ॐ";position:absolute;z-index:0;font-size:3.3rem;color:#e5c17b99;text-shadow:0 0 28px #e6b85c55}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s}.card:hover .photo img{transform:scale(1.09);filter:saturate(1.12) contrast(1.05)}.card .photo{aspect-ratio:4/5;border-radius:140px 140px 0 0;border:1px solid #d8ad6277}
+.hero{aspect-ratio:16/9;border:1px solid var(--gold);box-shadow:var(--shadow);border-radius:3px}.hero img{animation:drift 22s ease-in-out infinite alternate}.hero:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 100px #000c, inset 0 -55px 80px #0008;z-index:2;pointer-events:none}
+.detail{max-width:900px;margin:0 auto}.detail h1{font-size:clamp(1.9rem,5vw,3.3rem);text-align:center;margin:28px 0 8px}.place{text-align:center;font-style:italic;color:var(--muted);font-size:1.12rem}.detail .ornament{text-align:center;color:var(--gold);letter-spacing:.4em;margin:14px 0 24px}.detail section{border:1px solid var(--line);background:linear-gradient(120deg,#35151dbb,#1a1018bb);margin-top:16px;padding:20px 24px;box-shadow:0 12px 35px #0003}.detail section h2{font-size:1.18rem;letter-spacing:.08em;margin-bottom:6px}.detail section p{color:#e7d9c0}.back{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px;color:var(--gold-bright);border:1px solid var(--line);padding:7px 14px;transition:background .25s}.back:hover{background:#d8ad621c}.detail-footer{text-align:center;color:var(--muted);font-style:italic;margin-top:24px}
+.enter{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.empty{text-align:center;grid-column:1/-1;padding:45px 20px;border:1px dashed var(--line);color:var(--muted)}.empty b{display:block;font:1.2rem Marcellus;color:var(--gold);margin-bottom:8px}
+footer{text-align:center;color:#bba88d;font-size:.9rem;padding:0 20px 35px;position:relative;z-index:1}footer span{color:var(--gold)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:4}.door{position:fixed;top:0;bottom:0;width:50%;z-index:9;pointer-events:none;background:repeating-linear-gradient(90deg,#542718 0 42px,#32150f 42px 47px),linear-gradient(#6a351d,#27100d);box-shadow:inset 0 0 35px #000b;animation:open 1.9s .65s cubic-bezier(.7,0,.3,1) forwards}.door:after{content:"❖";position:absolute;top:50%;color:var(--gold);font-size:2rem;text-shadow:0 0 18px #f5d18a;transform:translateY(-50%)}.door.l{left:0;border-right:5px double var(--gold);--to:-101%}.door.l:after{right:18px}.door.r{right:0;border-left:5px double var(--gold);--to:101%}.door.r:after{left:18px}
+@keyframes open{to{transform:translateX(var(--to));visibility:hidden}}@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes drift{to{transform:scale(1.1) translate(-1.5%,-1.5%)}}
+@media(max-width:600px){header{padding:48px 16px 26px}main{padding:0 15px 55px}.filters{padding:13px;gap:9px}.filters input,.filters select{width:100%;min-width:0}.grid{gap:19px;grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:7px 7px 13px;border-radius:105px 105px 4px 4px}.card:before{border-radius:100px 100px 2px 2px}.card .photo{border-radius:98px 98px 0 0}.card h3{font-size:1rem;margin:12px 5px 3px}.card p{font-size:.86rem}.detail section{padding:16px}.hero{aspect-ratio:4/3}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.card{max-width:330px;width:100%;margin:auto}.card .photo{aspect-ratio:4/4}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.door,canvas{display:none}}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(90deg,#7a5230 0 6px,#d8ad62 6px 9px,#4a2c1c 9px 24px,#d8ad62 24px 27px,#7a5230 27px 33px) left/33px 100% no-repeat,repeating-linear-gradient(90deg,#7a5230 0 6px,#d8ad62 6px 9px,#4a2c1c 9px 24px,#d8ad62 24px 27px,#7a5230 27px 33px) right/33px 100% no-repeat}
+@media(max-width:1250px){body:after{display:none}}
+.bell{position:absolute;top:0;font-size:2.4rem;transform-origin:top;animation:swing 4s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+footer a{color:var(--gold);margin-left:12px}
+</style>
+</head>
+<body>
+<div class="door l"></div><div class="door r"></div>
+<canvas id="petals"></canvas>
+<div class="toran"></div>
+<header class="enter"><span class="bell" style="left:8%" aria-hidden="true">🔔</span><span class="bell" style="right:8%" aria-hidden="true">🔔</span><h1>Temples of India</h1><p>A journey through sacred heritage, timeless devotion &amp; living traditions</p><div class="header-rule">A Pilgrim's Guide</div></header>
+<main id="app"></main>
+<footer>Crafted with reverence <span>✦</span> Celebrating India's sacred heritage <a href="/admin.html">Admin</a></footer>
+<script>
+let temples=[];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const app=document.getElementById('app');
+const state={q:'',state:'',deity:''};
+const photo=(t,c)=>`<div class="photo ${c}"><img src="${t.photo}" alt="${t.name}" loading="lazy" onerror="this.style.display='none'"></div>`;
+const options=(key,label)=>`<select id="${key}" aria-label="${label}"><option value="">${label}</option>${[...new Set(temples.map(t=>t[key]))].sort().map(v=>`<option value="${v}" ${state[key]===v?'selected':''}>${v}</option>`).join('')}</select>`;
+function cards(){
+  const q=state.q.trim().toLowerCase();
+  const list=temples.filter(t=>(t.name+' '+t.city+' '+t.state+' '+t.deity).toLowerCase().includes(q)&&(!state.state||t.state===state.state)&&(!state.deity||t.deity===state.deity));
+  const grid=document.getElementById('grid');
+  grid.innerHTML=list.map((t,i)=>`<a class="card enter" style="animation-delay:${Math.min(i*45,350)}ms" href="#${t.id}">${photo(t,'')}<h3>${t.name}</h3><p>${t.city}, ${t.state}</p><div class="temple-tag">Explore sacred history ✦</div></a>`).join('')||'<div class="empty"><b>No sacred destinations found</b>Try another temple, city or filter.</div>';
+  document.getElementById('resultCount').textContent=`${list.length} sacred ${list.length===1?'destination':'destinations'}`;
+}
+function home(){
+  app.innerHTML=`<div class="intro"><strong>Discover the Divine</strong>Explore India's sacred temples, their stories, rituals and festivals. Choose a destination to begin your journey.</div><div class="filters"><input id="q" type="search" placeholder="Search temple, city, state or deity…" aria-label="Search temple or city">${options('state','All states')}${options('deity','All deities')}</div><p class="results-line" id="resultCount" aria-live="polite"></p><div class="grid" id="grid"></div>`;
+  document.getElementById('q').value=state.q;
+  for(const id of ['q','state','deity'])document.getElementById(id).oninput=e=>{state[id]=e.target.value;cards()};
+  cards();
+}
+function detail(t){
+  const parts=[['Temple History',t.history],['Rituals & Sevas',t.rituals],['Festivals & Celebrations',t.festivals],['Darshan Timings',t.timings]];
+  app.innerHTML=`<article class="detail enter"><a class="back" href="#">← <span>All temples</span></a>${photo(t,'hero')}<h1>${t.name}</h1><p class="place">${t.deity} · ${t.city}, ${t.state}</p><div class="ornament">✦ ❖ ✦</div>${parts.map((p,i)=>`<section style="animation:rise .7s ${i*100}ms both"><h2>${p[0]}</h2><p>${p[1]}</p></section>`).join('')}<p class="detail-footer">May your journey be blessed with peace and devotion. ॐ</p></article>`;
+}
+function route(){const id=decodeURIComponent(location.hash.slice(1));const t=temples.find(t=>t.id===id);t?detail(t):home();window.scrollTo({top:0,behavior:'smooth'});}
+addEventListener('hashchange',route);
+fetch('/api/temples').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{temples=d.map(t=>Object.fromEntries(Object.entries(t).map(([k,v])=>[k,esc(v)])));route()}).catch(()=>{app.innerHTML='<p class="empty">Temples could not be loaded. Start the server with npm start.</p>'});
+
+const c=document.getElementById('petals'),x=c.getContext('2d');
+const size=()=>{c.width=innerWidth;c.height=innerHeight;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'};size();addEventListener('resize',size);
+const petals=Array.from({length:35},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:2+Math.random()*4,v:.3+Math.random()*.8,a:Math.random()*6}));
+(function fall(){
+  x.clearRect(0,0,c.width,c.height);
+  for(const p of petals){
+    p.y+=p.v;p.a+=.015;p.x+=Math.sin(p.a)*.5;
+    if(p.y>c.height){p.y=-10;p.x=Math.random()*c.width}
+    x.fillStyle='rgba(232,135,30,.6)';x.beginPath();x.ellipse(p.x,p.y,p.r,p.r*.55,p.a,0,7);x.fill();
+  }
+  requestAnimationFrame(fall);
+})();
+</script>
+</body>
+</html>
